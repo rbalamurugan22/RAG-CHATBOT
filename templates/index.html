@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocMind — Ask your documents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <span class="brand-name">Doc<span class="brand-accent">Mind</span></span>
+    </div>
+    <p class="brand-tag">Upload your documents. Every answer is traced back to a page.</p>
+  </div>
+</header>
+
+<main class="wrap layout">
+
+  <aside class="panel sidebar">
+    <div class="panel-head">
+      <span class="eyebrow">Knowledge base</span>
+    </div>
+
+    <div class="dropzone" id="dropzone">
+      <input type="file" id="file-input" accept="application/pdf" multiple hidden>
+      <div class="dropzone-inner">
+        <i class="ti-upload" aria-hidden="true">&#8593;</i>
+        <p><strong>Drop PDFs</strong> or click to browse</p>
+      </div>
+    </div>
+    <p class="upload-status" id="upload-status"></p>
+
+    <div class="doc-list-wrap">
+      <span class="doc-list-label">Indexed documents</span>
+      <ul class="doc-list" id="doc-list">
+        <li class="doc-empty">No documents yet</li>
+      </ul>
+    </div>
+
+    <button class="btn-ghost" id="reset-btn" type="button">Clear knowledge base</button>
+  </aside>
+
+  <section class="panel chat-panel">
+    <div class="chat-window" id="chat-window">
+      <div class="chat-empty" id="chat-empty">
+        <div class="chat-empty-glyph">?</div>
+        <p>Upload a PDF on the left, then ask a question about it here.</p>
+      </div>
+    </div>
+
+    <form id="chat-form" class="chat-input-row">
+      <input type="text" id="question-input" placeholder="Ask something from your documents..." autocomplete="off">
+      <button type="submit" id="send-btn" class="btn-send">Ask</button>
+    </form>
+  </section>
+
+</main>
+
+<footer class="wrap foot">
+  <p>Retrieval-Augmented Generation: answers are generated only from chunks retrieved from your uploaded PDFs — if it's not in the documents, the assistant says so instead of guessing.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
